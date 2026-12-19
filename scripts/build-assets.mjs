@@ -2,10 +2,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = name => readFileSync(`${root}assets/${name}.svg`, 'utf8').replace(/\r\n/g, '\n');
-// Preserve canonical outlines. Only presentation attributes change for inherited ink.
+// Preserve canonical outlines. Only MTW's pale ink and Vibe's white dot inherit the host's
+// color; MTW's violet, Vibe's gradient and every Lacuna relief color stay as drawn.
 const clean = svg => svg.replace(/<!--[\s\S]*?-->/g, '').replace(/<svg\b[^>]*>/, tag => tag.replace(/\s+(role|aria-label|aria-labelledby|width|height)="[^"]*"/g, '')).replace(/<title[\s\S]*?<\/title>/g, '').replace(/\s{2,}/g, ' ').trim();
-const mtw = clean(read('mtw')).replaceAll('#fff', 'currentColor');
-const lacuna = clean(read('lacuna')).replaceAll('#211e1b', 'currentColor');
+const mtw = clean(read('mtw')).replaceAll('#f4f6ff', 'currentColor');
+const lacuna = clean(read('lacuna'));
 const vibe = clean(read('vibe')).replaceAll('#ffffff', 'currentColor');
 // ChatRPE's canonical logo has two outlined rows. Reuse those exact paths on one
 // baseline for a footer wordmark, removing the square icon's background and glow.

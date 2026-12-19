@@ -1,12 +1,21 @@
 # SVG provenance
 
-These are the projects' canonical optimized SVGs, copied without changing their outlines:
+These are the projects' own SVGs, copied byte for byte apart from line endings:
 
-| Asset | Source | Source commit |
-| --- | --- | --- |
-| Vibe | `cristonj/Vibe-DAW/public/brand/wordmark.svg` | `e90ed836c499428366f8f73df4096dcbeec23a69` |
-| MusicTheory.Work | `cristonj/MusicTheory/public/brand/wordmark.svg` | `a14c6f5a7d6ca3cd7e502bedd60acd7799d1dc6a` |
-| ChatRPE | `cristonj/ChatRPE/logo.svg` | `f05fd2e2681cf5b65121d8d994ad41ed82e67d78` |
-| Lacuna | `cristonj/Lacuna/public/brand/wordmark/lacuna.svg` | `f4cfd691b9bc5c1485b2712f9daa1e8cc86cbd8b` |
+| Asset | Source | Source commit | Git blob |
+| --- | --- | --- | --- |
+| Vibe | `cristonj/Vibe-DAW/site/wordmark.svg` | `8fb82dab8949044ceb6617d461c07ee699de050b` | `bd32a911e669c5b52a94fca966737310ee3c1103` |
+| MusicTheory.Work | `cristonj/MusicTheory/public/brand/wordmark.svg` | `19ce29900385e70ee27075d20e407cf409a166e6` | `69089896a0634958a8c89dd59599f3e56fa29397` |
+| ChatRPE | `cristonj/ChatRPE/logo.svg` | `f05fd2e2681cf5b65121d8d994ad41ed82e67d78` | `fc62e0542077faac598bbe08870ae2bab0cccff6` |
+| Lacuna | `cristonj/Lacuna/public/brand/wordmark/relief.svg` | `5585ff563f33ab53f1b44765fc627a70edb0257b` | `e35d0306ca69555d065ed24cf775dc62ed8db3a6` |
 
-The asset build keeps all path coordinates. It makes monochrome ink inherit the host color. ChatRPE's existing outlined Chat and RPE groups are arranged on one baseline, without the square app icon's background. Vibe retains its brand gradient and sheen. All four render as inline vector geometry, without font downloads or raster fallbacks.
+Verify a copy with `git hash-object assets/NAME.svg`. The blob is the hash after Git normalizes line endings to LF.
+
+The asset build keeps all path coordinates and changes these colors only:
+
+- MusicTheory.Work's pale `#f4f6ff` lettering becomes `currentColor`. Its `#9765fa` violet stays.
+- Vibe's white dot becomes `currentColor`. Its saturated gradient and sheen stay.
+- Lacuna's charcoal, silver and black relief is untouched. `styles.css` puts it on a pale `#f4f2ed` plate so it stays visible on dark hosts.
+- ChatRPE's existing outlined Chat and RPE groups are arranged on one baseline, without the square app icon's background.
+
+All four render as inline vector geometry, without font downloads or raster fallbacks.

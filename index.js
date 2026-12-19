@@ -1,4 +1,4 @@
-import { createElement as h } from 'react';
+import { createElement as h, useId } from 'react';
 import { assets } from './assets.js';
 
 export const projects = Object.freeze([
@@ -8,12 +8,20 @@ export const projects = Object.freeze([
   { id: 'lacuna', name: 'Lacuna', href: 'https://lacunavocab.com/' },
 ].map(Object.freeze));
 
-const renderAsset = key => h('span', {
-  key,
-  className: `cj-projects__asset cj-projects__asset--${key}`,
-  // Only checked-in, generated SVG assets; never page content or remote markup.
-  dangerouslySetInnerHTML: { __html: assets[key] },
-});
+// Inline SVG ids are document-wide. Without a prefix, a second footer resolves its
+// gradients and <use> shapes to the first, and loses them if the first is hidden.
+const scopeIds = (svg, prefix) => svg.replace(/(\sid="|\bhref="#|url\(#)/g, `$1${prefix}`);
+
+function Asset({ name }) {
+  // useId includes characters such as ":" that are unsafe inside url(#...).
+  const prefix = `cj-${useId().replace(/[^A-Za-z0-9_-]/g, '_')}-`;
+  return h('span', {
+    className: `cj-projects__asset cj-projects__asset--${name}`,
+    // Only checked-in, generated SVG assets; never page content or remote markup.
+    dangerouslySetInnerHTML: { __html: scopeIds(assets[name], prefix) },
+  });
+}
+const renderAsset = name => h(Asset, { key: name, name });
 
 /** A footer section, not a footer landmark: hosts keep their own navigation and legal content. */
 export function CreatorProjects({

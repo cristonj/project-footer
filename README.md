@@ -26,11 +26,13 @@ The current site's wordmark and site-specific links sit above the creator credit
 - `children`: site-owned legal links or other content below the project row.
 - `className` and `style`: host styling. Variables include `--cj-color`, `--cj-muted`, `--cj-focus`, `--cj-padding`, `--cj-row-gap`, `--cj-brand-gap`, `--cj-credit-size`, `--cj-vibe-width`, `--cj-mtw-width`, `--cj-chatrpe-width`, `--cj-lacuna-width`, and `--cj-chatrpe-accent`.
 
-No background is imposed. Monochrome assets follow the host's ink. ChatRPE keeps its canonical white and lime fills. Light surfaces switch to the outlined wordmark with `--cj-chatrpe-plain: none; --cj-chatrpe-outlined: block`. It keeps the canonical tracking over a heavy black outline, with the C's center filled black. Dark surfaces need no variables. Its optional `--cj-chatrpe-outline`, `--cj-chatrpe-ink` and `--cj-chatrpe-accent` variables allow explicit overrides. Logos wrap to complete links on small screens and all links have a 44px minimum touch height. SVG dimensions reserve layout space before paint. There are no font substitutions: all lettering is outlined.
+The footer itself has no background. MusicTheory.Work's neutral lettering and Vibe's dot follow the host's ink; their violet and gradient stay fixed. Lacuna keeps its charcoal relief on a pale `#f4f2ed` plate, so it reads on dark hosts. `--cj-lacuna-width` includes the plate's 9px side padding. ChatRPE keeps its canonical white and lime fills. Light surfaces switch to the outlined wordmark with `--cj-chatrpe-plain: none; --cj-chatrpe-outlined: block`. It keeps the canonical tracking over a heavy black outline, with the C's center filled black. Dark surfaces need no variables. Its optional `--cj-chatrpe-outline`, `--cj-chatrpe-ink` and `--cj-chatrpe-accent` variables allow explicit overrides. Logos wrap to complete links on small screens and all links have a 44px minimum touch height. SVG dimensions reserve layout space before paint. There are no font substitutions: all lettering is outlined.
 
 ## Canonical assets
 
-`assets/` contains the existing optimized SVG sources from the projects. `scripts/build-assets.mjs` only normalizes presentation attributes and assembles the existing ChatRPE outlines into horizontal wordmarks. It never redraws lettering, rasterizes, or introduces font dependencies. See `assets/SOURCES.md` for provenance. Inline SVGs are generated from these trusted files, never remote content.
+`assets/` contains the existing SVG sources from the projects. `scripts/build-assets.mjs` only strips redundant metadata, makes neutral ink inherit the host color and assembles the existing ChatRPE outlines into horizontal wordmarks. It never redraws lettering, rasterizes, or introduces font dependencies. See `assets/SOURCES.md` for provenance. Inline SVGs are generated from these trusted files, never remote content.
+
+Each rendered wordmark prefixes its SVG ids and references with React's `useId`, so several footers can share a page. If a page has more than one React root, give each root its own `identifierPrefix`; React's ids are only unique within a root.
 
 ## Adding a project
 
@@ -49,6 +51,6 @@ Custom projects appear with the built-in projects by default; `projectIds` selec
 
 Source: https://github.com/cristonj/project-footer
 
-MTW and Vibe consume the same versioned tarball from their `vendor/` directory. The release artifact is also attached to the matching GitHub release. This keeps CI independent of registry credentials and prevents an unreviewed package update from changing every website.
+MTW, Vibe and Lacuna each consume a versioned tarball from their `vendor/` directory. The release artifact is also attached to the matching GitHub release. This keeps CI independent of registry credentials and prevents an unreviewed package update from changing every website.
 
 Run `npm ci`, `npm run build`, `npm test`, and `npm pack`. For a release, bump the package version, commit the source and generated assets, tag that commit, and attach the tarball to its GitHub release. Copy the release to each consumer and run `npm install ./vendor/cristonj-project-footer-VERSION.tgz`. Commit the artifact and lockfile with the app integration. Never edit node_modules or maintain separate component copies.
