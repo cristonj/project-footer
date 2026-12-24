@@ -4,7 +4,7 @@ These are the projects' own SVGs, copied byte for byte apart from line endings:
 
 | Asset | Source | Source commit | Git blob |
 | --- | --- | --- | --- |
-| Vibe | `cristonj/Vibe-DAW/site/wordmark.svg` | `8fb82dab8949044ceb6617d461c07ee699de050b` | `bd32a911e669c5b52a94fca966737310ee3c1103` |
+| Vibe | `cristonj/Vibe-DAW/site/wordmark.svg` | `87c5511aa2ffcdd14ffa18a95bad1ddfd1d896c9` | `05447456543e91014b86c1cb9b4810b6c9d0fafb` |
 | MusicTheory.Work | `cristonj/MusicTheory/public/brand/wordmark.svg` | `19ce29900385e70ee27075d20e407cf409a166e6` | `69089896a0634958a8c89dd59599f3e56fa29397` |
 | ChatRPE | `cristonj/ChatRPE/logo.svg` | `f05fd2e2681cf5b65121d8d994ad41ed82e67d78` | `fc62e0542077faac598bbe08870ae2bab0cccff6` |
 | Lacuna | `cristonj/Lacuna/public/brand/wordmark/relief.svg` | `5585ff563f33ab53f1b44765fc627a70edb0257b` | `e35d0306ca69555d065ed24cf775dc62ed8db3a6` |
